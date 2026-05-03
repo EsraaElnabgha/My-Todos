@@ -1,0 +1,396 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(145deg, #f0ece6 0%, #e4ddd4 50%, #d5cec3 100%);
+}
+
+/* ===== Page Wrapper ===== */
+.page-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+  overflow: hidden;
+}
+
+/* ===== Background Stickers ===== */
+.bg-sticker {
+  position: fixed;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.22;
+  filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.08));
+}
+
+/* Cute chick — top-left */
+.sticker-1 {
+  width: 170px;
+  top: 30px;
+  left: 25px;
+  animation: float1 6s ease-in-out infinite;
+}
+
+/* Strong chick — bottom-right */
+.sticker-2 {
+  width: 160px;
+  bottom: 25px;
+  right: 35px;
+  animation: float2 7s ease-in-out infinite;
+}
+
+/* Lightbulb — top-right */
+.sticker-3 {
+  width: 130px;
+  top: 50px;
+  right: 45px;
+  animation: float3 5.5s ease-in-out infinite;
+}
+
+/* You Are Strong — bottom-left */
+.sticker-4 {
+  width: 140px;
+  bottom: 40px;
+  left: 40px;
+  animation: float4 6.5s ease-in-out infinite 0.8s;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-14px) rotate(-5deg); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translateY(0) rotate(5deg); }
+  50% { transform: translateY(-10px) rotate(8deg); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translateY(0) rotate(10deg); }
+  50% { transform: translateY(-12px) rotate(6deg); }
+}
+
+@keyframes float4 {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-10px) rotate(-2deg); }
+}
+
+/* ===== Notepad Container ===== */
+.app-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== The Notepad Card ===== */
+.notepad {
+  position: relative;
+  background: #e8dfd1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  border-radius: 6px;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.12),
+    0 8px 30px rgba(0, 0, 0, 0.08),
+    inset 0 0 60px rgba(0, 0, 0, 0.03);
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ===== Notepad Content ===== */
+.notepad-content {
+  padding: 28px 24px 20px 24px;
+}
+
+/* ===== Input Area ===== */
+.input-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid rgba(0, 0, 0, 0.15);
+  margin-bottom: 4px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px dashed rgba(0, 0, 0, 0.2);
+  color: #2c2416;
+  font-size: 0.92rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.input-area input::placeholder {
+  color: #9e9487;
+  font-style: italic;
+}
+
+.input-area input:focus {
+  border-bottom-color: rgba(0, 0, 0, 0.4);
+}
+
+.add-btn {
+  padding: 7px 16px;
+  background: rgba(0, 0, 0, 0.75);
+  border: none;
+  border-radius: 4px;
+  color: #e8dfd1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.add-btn:hover {
+  background: rgba(0, 0, 0, 0.85);
+  transform: translateY(-1px);
+}
+
+.add-btn:active {
+  transform: translateY(0);
+}
+
+/* ===== Task List ===== */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Task Item — Lined Paper Style ===== */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  transition: background 0.2s ease;
+  animation: lineAppear 0.3s ease-out;
+}
+
+@keyframes lineAppear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.task-item:hover {
+  background: rgba(0, 0, 0, 0.025);
+}
+
+/* Custom Checkbox */
+.task-checkbox {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.task-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.checkmark {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(0, 0, 0, 0.35);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.task-checkbox input:checked + .checkmark {
+  background: rgba(0, 0, 0, 0.7);
+  border-color: rgba(0, 0, 0, 0.7);
+}
+
+.checkmark svg {
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.15s ease;
+}
+
+.task-checkbox input:checked + .checkmark svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Task Text */
+.task-text {
+  flex: 1;
+  color: #2c2416;
+  font-size: 0.92rem;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #9e9487;
+}
+
+/* Delete Button */
+.delete-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #9e9487;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+}
+
+.task-item:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  color: #6b4c3a;
+  border-color: rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: #9e9487;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+.empty-state h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #7a7164;
+  margin-bottom: 4px;
+}
+
+.empty-state p {
+  font-size: 0.8rem;
+  font-weight: 300;
+}
+
+/* ===== Task Count ===== */
+.task-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  padding: 4px 12px;
+  background: rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50px;
+  color: #6b5d4f;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* ===== Header (above notepad) ===== */
+.app-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #3b3025;
+  letter-spacing: 1px;
+}
+
+.app-header p {
+  color: #8a7e72;
+  font-size: 0.85rem;
+  margin-top: 2px;
+  font-weight: 300;
+}
+
+/* ===== Footer ===== */
+.app-footer {
+  text-align: center;
+  margin-top: 24px;
+  color: #a89e92;
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 24px 14px;
+  }
+
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .input-area {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .add-btn {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .delete-btn {
+    opacity: 1;
+  }
+
+  .sticker-1 { width: 100px; }
+  .sticker-2 { width: 90px; }
+  .sticker-3 { width: 80px; }
+  .sticker-4 { width: 85px; }
+}
